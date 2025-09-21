@@ -1,0 +1,1540 @@
+Estado 25 conflictos: 2 reducción/reducción
+Estado 73 conflictos: 2 reducción/reducción
+Estado 97 conflictos: 1 desplazamiento/reducción
+
+
+Gramática
+
+    0 $accept: program $end
+
+    1 $@1: ε
+
+    2 program: $@1 VOID ID LPAREN RPAREN LLLAVE declarations statement_list RLLAVE
+
+    3 $@2: ε
+
+    4 declarations: declarations VAR $@2 identifier_list SEMICOLON
+
+    5 $@3: ε
+
+    6 declarations: declarations CONST $@3 identifier_list SEMICOLON
+    7             | ε
+
+    8 identifier_list: asig
+    9                | asig_for
+   10                | identifier_list COMMA asig
+
+   11 asig: ID
+   12     | ID ASSIGNOP expression
+
+   13 asig_for: ID
+   14         | ID ASSIGNOP expression
+
+   15 statement_list: statement_list statement
+   16               | ε
+
+   17 statement: ID ASSIGNOP expression SEMICOLON
+   18          | LLLAVE statement_list RLLAVE
+   19          | IF LPAREN expression RPAREN statement ELSE statement
+   20          | IF LPAREN expression RPAREN statement
+   21          | WHILE LPAREN expression RPAREN statement
+   22          | DO statement WHILE LPAREN expression RPAREN SEMICOLON
+   23          | FOR LPAREN asig_for SEMICOLON expression RPAREN statement
+   24          | PRINT print_list SEMICOLON
+   25          | READ read_list SEMICOLON
+
+   26 print_list: print_item
+   27           | print_list COMMA print_item
+
+   28 print_item: expression
+   29           | STRING
+
+   30 read_list: ID
+   31          | read_list COMMA ID
+
+   32 expression: expression PLUSOP expression
+   33           | expression MINUSOP expression
+   34           | expression MULOP expression
+   35           | expression DIVOP expression
+   36           | expression NOTEQUALOP expression
+   37           | expression LESSEROP expression
+   38           | expression LESSEREQUALOP expression
+   39           | expression GREATEROP expression
+   40           | expression GREATEREQUALOP expression
+   41           | expression EQUALOP expression
+
+   42 $@4: ε
+
+   43 expression: MINUSOP $@4 expression
+
+   44 $@5: ε
+
+   45 expression: LPAREN $@5 expression RPAREN
+   46           | ID
+   47           | NUM
+
+
+Terminales con las reglas donde aparecen
+
+    $end (0) 0
+    error (256)
+    VOID (258) 2
+    LPAREN (259) 2 19 20 21 22 23 45
+    RPAREN (260) 2 19 20 21 22 23 45
+    LLLAVE (261) 2 18
+    RLLAVE (262) 2 18
+    VAR (263) 4
+    CONST (264) 6
+    COMMA (265) 10 27 31
+    ASSIGNOP (266) 12 14 17
+    IF (267) 19 20
+    SEMICOLON (268) 4 6 17 22 23 24 25
+    ELSE (269) 19
+    WHILE (270) 21 22
+    PRINT (271) 24
+    READ (272) 25
+    DO (273) 22
+    FOR (274) 23
+    ID <cadena> (275) 2 11 12 13 14 17 30 31 46
+    STRING <cadena> (276) 29
+    NUM <entero> (277) 47
+    NOTEQUALOP (278) 36
+    LESSEROP (279) 37
+    LESSEREQUALOP (280) 38
+    GREATEROP (281) 39
+    GREATEREQUALOP (282) 40
+    EQUALOP (283) 41
+    PLUSOP (284) 32
+    MINUSOP (285) 33 43
+    MULOP (286) 34
+    DIVOP (287) 35
+    UMENOS (288)
+
+
+No terminales con las reglas donde aparecen
+
+    $accept (34)
+        on left: 0
+    program (35)
+        on left: 2
+        on right: 0
+    $@1 (36)
+        on left: 1
+        on right: 2
+    declarations <codigo> (37)
+        on left: 4 6 7
+        on right: 2 4 6
+    $@2 (38)
+        on left: 3
+        on right: 4
+    $@3 (39)
+        on left: 5
+        on right: 6
+    identifier_list <codigo> (40)
+        on left: 8 9 10
+        on right: 4 6 10
+    asig <codigo> (41)
+        on left: 11 12
+        on right: 8 10
+    asig_for <codigo> (42)
+        on left: 13 14
+        on right: 9 23
+    statement_list <codigo> (43)
+        on left: 15 16
+        on right: 2 15 18
+    statement <codigo> (44)
+        on left: 17 18 19 20 21 22 23 24 25
+        on right: 15 19 20 21 22 23
+    print_list <codigo> (45)
+        on left: 26 27
+        on right: 24 27
+    print_item <codigo> (46)
+        on left: 28 29
+        on right: 26 27
+    read_list <codigo> (47)
+        on left: 30 31
+        on right: 25 31
+    expression <codigo> (48)
+        on left: 32 33 34 35 36 37 38 39 40 41 43 45 46 47
+        on right: 12 14 17 19 20 21 22 23 28 32 33 34 35 36 37 38 39 40 41 43 45
+    $@4 (49)
+        on left: 42
+        on right: 43
+    $@5 (50)
+        on left: 44
+        on right: 45
+
+
+Estado 0
+
+    0 $accept: • program $end
+
+    $default  reduce usando la regla 1 ($@1)
+
+    program  ir al estado 1
+    $@1      ir al estado 2
+
+
+Estado 1
+
+    0 $accept: program • $end
+
+    $end  desplazar e ir al estado 3
+
+
+Estado 2
+
+    2 program: $@1 • VOID ID LPAREN RPAREN LLLAVE declarations statement_list RLLAVE
+
+    VOID  desplazar e ir al estado 4
+
+
+Estado 3
+
+    0 $accept: program $end •
+
+    $default  aceptar
+
+
+Estado 4
+
+    2 program: $@1 VOID • ID LPAREN RPAREN LLLAVE declarations statement_list RLLAVE
+
+    ID  desplazar e ir al estado 5
+
+
+Estado 5
+
+    2 program: $@1 VOID ID • LPAREN RPAREN LLLAVE declarations statement_list RLLAVE
+
+    LPAREN  desplazar e ir al estado 6
+
+
+Estado 6
+
+    2 program: $@1 VOID ID LPAREN • RPAREN LLLAVE declarations statement_list RLLAVE
+
+    RPAREN  desplazar e ir al estado 7
+
+
+Estado 7
+
+    2 program: $@1 VOID ID LPAREN RPAREN • LLLAVE declarations statement_list RLLAVE
+
+    LLLAVE  desplazar e ir al estado 8
+
+
+Estado 8
+
+    2 program: $@1 VOID ID LPAREN RPAREN LLLAVE • declarations statement_list RLLAVE
+
+    $default  reduce usando la regla 7 (declarations)
+
+    declarations  ir al estado 9
+
+
+Estado 9
+
+    2 program: $@1 VOID ID LPAREN RPAREN LLLAVE declarations • statement_list RLLAVE
+    4 declarations: declarations • VAR $@2 identifier_list SEMICOLON
+    6             | declarations • CONST $@3 identifier_list SEMICOLON
+
+    VAR    desplazar e ir al estado 10
+    CONST  desplazar e ir al estado 11
+
+    $default  reduce usando la regla 16 (statement_list)
+
+    statement_list  ir al estado 12
+
+
+Estado 10
+
+    4 declarations: declarations VAR • $@2 identifier_list SEMICOLON
+
+    $default  reduce usando la regla 3 ($@2)
+
+    $@2  ir al estado 13
+
+
+Estado 11
+
+    6 declarations: declarations CONST • $@3 identifier_list SEMICOLON
+
+    $default  reduce usando la regla 5 ($@3)
+
+    $@3  ir al estado 14
+
+
+Estado 12
+
+    2 program: $@1 VOID ID LPAREN RPAREN LLLAVE declarations statement_list • RLLAVE
+   15 statement_list: statement_list • statement
+
+    LLLAVE  desplazar e ir al estado 15
+    RLLAVE  desplazar e ir al estado 16
+    IF      desplazar e ir al estado 17
+    WHILE   desplazar e ir al estado 18
+    PRINT   desplazar e ir al estado 19
+    READ    desplazar e ir al estado 20
+    DO      desplazar e ir al estado 21
+    FOR     desplazar e ir al estado 22
+    ID      desplazar e ir al estado 23
+
+    statement  ir al estado 24
+
+
+Estado 13
+
+    4 declarations: declarations VAR $@2 • identifier_list SEMICOLON
+
+    ID  desplazar e ir al estado 25
+
+    identifier_list  ir al estado 26
+    asig             ir al estado 27
+    asig_for         ir al estado 28
+
+
+Estado 14
+
+    6 declarations: declarations CONST $@3 • identifier_list SEMICOLON
+
+    ID  desplazar e ir al estado 25
+
+    identifier_list  ir al estado 29
+    asig             ir al estado 27
+    asig_for         ir al estado 28
+
+
+Estado 15
+
+   18 statement: LLLAVE • statement_list RLLAVE
+
+    $default  reduce usando la regla 16 (statement_list)
+
+    statement_list  ir al estado 30
+
+
+Estado 16
+
+    2 program: $@1 VOID ID LPAREN RPAREN LLLAVE declarations statement_list RLLAVE •
+
+    $default  reduce usando la regla 2 (program)
+
+
+Estado 17
+
+   19 statement: IF • LPAREN expression RPAREN statement ELSE statement
+   20          | IF • LPAREN expression RPAREN statement
+
+    LPAREN  desplazar e ir al estado 31
+
+
+Estado 18
+
+   21 statement: WHILE • LPAREN expression RPAREN statement
+
+    LPAREN  desplazar e ir al estado 32
+
+
+Estado 19
+
+   24 statement: PRINT • print_list SEMICOLON
+
+    LPAREN   desplazar e ir al estado 33
+    ID       desplazar e ir al estado 34
+    STRING   desplazar e ir al estado 35
+    NUM      desplazar e ir al estado 36
+    MINUSOP  desplazar e ir al estado 37
+
+    print_list  ir al estado 38
+    print_item  ir al estado 39
+    expression  ir al estado 40
+
+
+Estado 20
+
+   25 statement: READ • read_list SEMICOLON
+
+    ID  desplazar e ir al estado 41
+
+    read_list  ir al estado 42
+
+
+Estado 21
+
+   22 statement: DO • statement WHILE LPAREN expression RPAREN SEMICOLON
+
+    LLLAVE  desplazar e ir al estado 15
+    IF      desplazar e ir al estado 17
+    WHILE   desplazar e ir al estado 18
+    PRINT   desplazar e ir al estado 19
+    READ    desplazar e ir al estado 20
+    DO      desplazar e ir al estado 21
+    FOR     desplazar e ir al estado 22
+    ID      desplazar e ir al estado 23
+
+    statement  ir al estado 43
+
+
+Estado 22
+
+   23 statement: FOR • LPAREN asig_for SEMICOLON expression RPAREN statement
+
+    LPAREN  desplazar e ir al estado 44
+
+
+Estado 23
+
+   17 statement: ID • ASSIGNOP expression SEMICOLON
+
+    ASSIGNOP  desplazar e ir al estado 45
+
+
+Estado 24
+
+   15 statement_list: statement_list statement •
+
+    $default  reduce usando la regla 15 (statement_list)
+
+
+Estado 25
+
+   11 asig: ID •
+   12     | ID • ASSIGNOP expression
+   13 asig_for: ID •
+   14         | ID • ASSIGNOP expression
+
+    ASSIGNOP  desplazar e ir al estado 46
+
+    COMMA      reduce usando la regla 11 (asig)
+    COMMA      [reduce usando la regla 13 (asig_for)]
+    SEMICOLON  reduce usando la regla 11 (asig)
+    SEMICOLON  [reduce usando la regla 13 (asig_for)]
+    $default   reduce usando la regla 11 (asig)
+
+
+Estado 26
+
+    4 declarations: declarations VAR $@2 identifier_list • SEMICOLON
+   10 identifier_list: identifier_list • COMMA asig
+
+    COMMA      desplazar e ir al estado 47
+    SEMICOLON  desplazar e ir al estado 48
+
+
+Estado 27
+
+    8 identifier_list: asig •
+
+    $default  reduce usando la regla 8 (identifier_list)
+
+
+Estado 28
+
+    9 identifier_list: asig_for •
+
+    $default  reduce usando la regla 9 (identifier_list)
+
+
+Estado 29
+
+    6 declarations: declarations CONST $@3 identifier_list • SEMICOLON
+   10 identifier_list: identifier_list • COMMA asig
+
+    COMMA      desplazar e ir al estado 47
+    SEMICOLON  desplazar e ir al estado 49
+
+
+Estado 30
+
+   15 statement_list: statement_list • statement
+   18 statement: LLLAVE statement_list • RLLAVE
+
+    LLLAVE  desplazar e ir al estado 15
+    RLLAVE  desplazar e ir al estado 50
+    IF      desplazar e ir al estado 17
+    WHILE   desplazar e ir al estado 18
+    PRINT   desplazar e ir al estado 19
+    READ    desplazar e ir al estado 20
+    DO      desplazar e ir al estado 21
+    FOR     desplazar e ir al estado 22
+    ID      desplazar e ir al estado 23
+
+    statement  ir al estado 24
+
+
+Estado 31
+
+   19 statement: IF LPAREN • expression RPAREN statement ELSE statement
+   20          | IF LPAREN • expression RPAREN statement
+
+    LPAREN   desplazar e ir al estado 33
+    ID       desplazar e ir al estado 34
+    NUM      desplazar e ir al estado 36
+    MINUSOP  desplazar e ir al estado 37
+
+    expression  ir al estado 51
+
+
+Estado 32
+
+   21 statement: WHILE LPAREN • expression RPAREN statement
+
+    LPAREN   desplazar e ir al estado 33
+    ID       desplazar e ir al estado 34
+    NUM      desplazar e ir al estado 36
+    MINUSOP  desplazar e ir al estado 37
+
+    expression  ir al estado 52
+
+
+Estado 33
+
+   45 expression: LPAREN • $@5 expression RPAREN
+
+    $default  reduce usando la regla 44 ($@5)
+
+    $@5  ir al estado 53
+
+
+Estado 34
+
+   46 expression: ID •
+
+    $default  reduce usando la regla 46 (expression)
+
+
+Estado 35
+
+   29 print_item: STRING •
+
+    $default  reduce usando la regla 29 (print_item)
+
+
+Estado 36
+
+   47 expression: NUM •
+
+    $default  reduce usando la regla 47 (expression)
+
+
+Estado 37
+
+   43 expression: MINUSOP • $@4 expression
+
+    $default  reduce usando la regla 42 ($@4)
+
+    $@4  ir al estado 54
+
+
+Estado 38
+
+   24 statement: PRINT print_list • SEMICOLON
+   27 print_list: print_list • COMMA print_item
+
+    COMMA      desplazar e ir al estado 55
+    SEMICOLON  desplazar e ir al estado 56
+
+
+Estado 39
+
+   26 print_list: print_item •
+
+    $default  reduce usando la regla 26 (print_list)
+
+
+Estado 40
+
+   28 print_item: expression •
+   32 expression: expression • PLUSOP expression
+   33           | expression • MINUSOP expression
+   34           | expression • MULOP expression
+   35           | expression • DIVOP expression
+   36           | expression • NOTEQUALOP expression
+   37           | expression • LESSEROP expression
+   38           | expression • LESSEREQUALOP expression
+   39           | expression • GREATEROP expression
+   40           | expression • GREATEREQUALOP expression
+   41           | expression • EQUALOP expression
+
+    NOTEQUALOP      desplazar e ir al estado 57
+    LESSEROP        desplazar e ir al estado 58
+    LESSEREQUALOP   desplazar e ir al estado 59
+    GREATEROP       desplazar e ir al estado 60
+    GREATEREQUALOP  desplazar e ir al estado 61
+    EQUALOP         desplazar e ir al estado 62
+    PLUSOP          desplazar e ir al estado 63
+    MINUSOP         desplazar e ir al estado 64
+    MULOP           desplazar e ir al estado 65
+    DIVOP           desplazar e ir al estado 66
+
+    $default  reduce usando la regla 28 (print_item)
+
+
+Estado 41
+
+   30 read_list: ID •
+
+    $default  reduce usando la regla 30 (read_list)
+
+
+Estado 42
+
+   25 statement: READ read_list • SEMICOLON
+   31 read_list: read_list • COMMA ID
+
+    COMMA      desplazar e ir al estado 67
+    SEMICOLON  desplazar e ir al estado 68
+
+
+Estado 43
+
+   22 statement: DO statement • WHILE LPAREN expression RPAREN SEMICOLON
+
+    WHILE  desplazar e ir al estado 69
+
+
+Estado 44
+
+   23 statement: FOR LPAREN • asig_for SEMICOLON expression RPAREN statement
+
+    ID  desplazar e ir al estado 70
+
+    asig_for  ir al estado 71
+
+
+Estado 45
+
+   17 statement: ID ASSIGNOP • expression SEMICOLON
+
+    LPAREN   desplazar e ir al estado 33
+    ID       desplazar e ir al estado 34
+    NUM      desplazar e ir al estado 36
+    MINUSOP  desplazar e ir al estado 37
+
+    expression  ir al estado 72
+
+
+Estado 46
+
+   12 asig: ID ASSIGNOP • expression
+   14 asig_for: ID ASSIGNOP • expression
+
+    LPAREN   desplazar e ir al estado 33
+    ID       desplazar e ir al estado 34
+    NUM      desplazar e ir al estado 36
+    MINUSOP  desplazar e ir al estado 37
+
+    expression  ir al estado 73
+
+
+Estado 47
+
+   10 identifier_list: identifier_list COMMA • asig
+
+    ID  desplazar e ir al estado 74
+
+    asig  ir al estado 75
+
+
+Estado 48
+
+    4 declarations: declarations VAR $@2 identifier_list SEMICOLON •
+
+    $default  reduce usando la regla 4 (declarations)
+
+
+Estado 49
+
+    6 declarations: declarations CONST $@3 identifier_list SEMICOLON •
+
+    $default  reduce usando la regla 6 (declarations)
+
+
+Estado 50
+
+   18 statement: LLLAVE statement_list RLLAVE •
+
+    $default  reduce usando la regla 18 (statement)
+
+
+Estado 51
+
+   19 statement: IF LPAREN expression • RPAREN statement ELSE statement
+   20          | IF LPAREN expression • RPAREN statement
+   32 expression: expression • PLUSOP expression
+   33           | expression • MINUSOP expression
+   34           | expression • MULOP expression
+   35           | expression • DIVOP expression
+   36           | expression • NOTEQUALOP expression
+   37           | expression • LESSEROP expression
+   38           | expression • LESSEREQUALOP expression
+   39           | expression • GREATEROP expression
+   40           | expression • GREATEREQUALOP expression
+   41           | expression • EQUALOP expression
+
+    RPAREN          desplazar e ir al estado 76
+    NOTEQUALOP      desplazar e ir al estado 57
+    LESSEROP        desplazar e ir al estado 58
+    LESSEREQUALOP   desplazar e ir al estado 59
+    GREATEROP       desplazar e ir al estado 60
+    GREATEREQUALOP  desplazar e ir al estado 61
+    EQUALOP         desplazar e ir al estado 62
+    PLUSOP          desplazar e ir al estado 63
+    MINUSOP         desplazar e ir al estado 64
+    MULOP           desplazar e ir al estado 65
+    DIVOP           desplazar e ir al estado 66
+
+
+Estado 52
+
+   21 statement: WHILE LPAREN expression • RPAREN statement
+   32 expression: expression • PLUSOP expression
+   33           | expression • MINUSOP expression
+   34           | expression • MULOP expression
+   35           | expression • DIVOP expression
+   36           | expression • NOTEQUALOP expression
+   37           | expression • LESSEROP expression
+   38           | expression • LESSEREQUALOP expression
+   39           | expression • GREATEROP expression
+   40           | expression • GREATEREQUALOP expression
+   41           | expression • EQUALOP expression
+
+    RPAREN          desplazar e ir al estado 77
+    NOTEQUALOP      desplazar e ir al estado 57
+    LESSEROP        desplazar e ir al estado 58
+    LESSEREQUALOP   desplazar e ir al estado 59
+    GREATEROP       desplazar e ir al estado 60
+    GREATEREQUALOP  desplazar e ir al estado 61
+    EQUALOP         desplazar e ir al estado 62
+    PLUSOP          desplazar e ir al estado 63
+    MINUSOP         desplazar e ir al estado 64
+    MULOP           desplazar e ir al estado 65
+    DIVOP           desplazar e ir al estado 66
+
+
+Estado 53
+
+   45 expression: LPAREN $@5 • expression RPAREN
+
+    LPAREN   desplazar e ir al estado 33
+    ID       desplazar e ir al estado 34
+    NUM      desplazar e ir al estado 36
+    MINUSOP  desplazar e ir al estado 37
+
+    expression  ir al estado 78
+
+
+Estado 54
+
+   43 expression: MINUSOP $@4 • expression
+
+    LPAREN   desplazar e ir al estado 33
+    ID       desplazar e ir al estado 34
+    NUM      desplazar e ir al estado 36
+    MINUSOP  desplazar e ir al estado 37
+
+    expression  ir al estado 79
+
+
+Estado 55
+
+   27 print_list: print_list COMMA • print_item
+
+    LPAREN   desplazar e ir al estado 33
+    ID       desplazar e ir al estado 34
+    STRING   desplazar e ir al estado 35
+    NUM      desplazar e ir al estado 36
+    MINUSOP  desplazar e ir al estado 37
+
+    print_item  ir al estado 80
+    expression  ir al estado 40
+
+
+Estado 56
+
+   24 statement: PRINT print_list SEMICOLON •
+
+    $default  reduce usando la regla 24 (statement)
+
+
+Estado 57
+
+   36 expression: expression NOTEQUALOP • expression
+
+    LPAREN   desplazar e ir al estado 33
+    ID       desplazar e ir al estado 34
+    NUM      desplazar e ir al estado 36
+    MINUSOP  desplazar e ir al estado 37
+
+    expression  ir al estado 81
+
+
+Estado 58
+
+   37 expression: expression LESSEROP • expression
+
+    LPAREN   desplazar e ir al estado 33
+    ID       desplazar e ir al estado 34
+    NUM      desplazar e ir al estado 36
+    MINUSOP  desplazar e ir al estado 37
+
+    expression  ir al estado 82
+
+
+Estado 59
+
+   38 expression: expression LESSEREQUALOP • expression
+
+    LPAREN   desplazar e ir al estado 33
+    ID       desplazar e ir al estado 34
+    NUM      desplazar e ir al estado 36
+    MINUSOP  desplazar e ir al estado 37
+
+    expression  ir al estado 83
+
+
+Estado 60
+
+   39 expression: expression GREATEROP • expression
+
+    LPAREN   desplazar e ir al estado 33
+    ID       desplazar e ir al estado 34
+    NUM      desplazar e ir al estado 36
+    MINUSOP  desplazar e ir al estado 37
+
+    expression  ir al estado 84
+
+
+Estado 61
+
+   40 expression: expression GREATEREQUALOP • expression
+
+    LPAREN   desplazar e ir al estado 33
+    ID       desplazar e ir al estado 34
+    NUM      desplazar e ir al estado 36
+    MINUSOP  desplazar e ir al estado 37
+
+    expression  ir al estado 85
+
+
+Estado 62
+
+   41 expression: expression EQUALOP • expression
+
+    LPAREN   desplazar e ir al estado 33
+    ID       desplazar e ir al estado 34
+    NUM      desplazar e ir al estado 36
+    MINUSOP  desplazar e ir al estado 37
+
+    expression  ir al estado 86
+
+
+Estado 63
+
+   32 expression: expression PLUSOP • expression
+
+    LPAREN   desplazar e ir al estado 33
+    ID       desplazar e ir al estado 34
+    NUM      desplazar e ir al estado 36
+    MINUSOP  desplazar e ir al estado 37
+
+    expression  ir al estado 87
+
+
+Estado 64
+
+   33 expression: expression MINUSOP • expression
+
+    LPAREN   desplazar e ir al estado 33
+    ID       desplazar e ir al estado 34
+    NUM      desplazar e ir al estado 36
+    MINUSOP  desplazar e ir al estado 37
+
+    expression  ir al estado 88
+
+
+Estado 65
+
+   34 expression: expression MULOP • expression
+
+    LPAREN   desplazar e ir al estado 33
+    ID       desplazar e ir al estado 34
+    NUM      desplazar e ir al estado 36
+    MINUSOP  desplazar e ir al estado 37
+
+    expression  ir al estado 89
+
+
+Estado 66
+
+   35 expression: expression DIVOP • expression
+
+    LPAREN   desplazar e ir al estado 33
+    ID       desplazar e ir al estado 34
+    NUM      desplazar e ir al estado 36
+    MINUSOP  desplazar e ir al estado 37
+
+    expression  ir al estado 90
+
+
+Estado 67
+
+   31 read_list: read_list COMMA • ID
+
+    ID  desplazar e ir al estado 91
+
+
+Estado 68
+
+   25 statement: READ read_list SEMICOLON •
+
+    $default  reduce usando la regla 25 (statement)
+
+
+Estado 69
+
+   22 statement: DO statement WHILE • LPAREN expression RPAREN SEMICOLON
+
+    LPAREN  desplazar e ir al estado 92
+
+
+Estado 70
+
+   13 asig_for: ID •
+   14         | ID • ASSIGNOP expression
+
+    ASSIGNOP  desplazar e ir al estado 93
+
+    $default  reduce usando la regla 13 (asig_for)
+
+
+Estado 71
+
+   23 statement: FOR LPAREN asig_for • SEMICOLON expression RPAREN statement
+
+    SEMICOLON  desplazar e ir al estado 94
+
+
+Estado 72
+
+   17 statement: ID ASSIGNOP expression • SEMICOLON
+   32 expression: expression • PLUSOP expression
+   33           | expression • MINUSOP expression
+   34           | expression • MULOP expression
+   35           | expression • DIVOP expression
+   36           | expression • NOTEQUALOP expression
+   37           | expression • LESSEROP expression
+   38           | expression • LESSEREQUALOP expression
+   39           | expression • GREATEROP expression
+   40           | expression • GREATEREQUALOP expression
+   41           | expression • EQUALOP expression
+
+    SEMICOLON       desplazar e ir al estado 95
+    NOTEQUALOP      desplazar e ir al estado 57
+    LESSEROP        desplazar e ir al estado 58
+    LESSEREQUALOP   desplazar e ir al estado 59
+    GREATEROP       desplazar e ir al estado 60
+    GREATEREQUALOP  desplazar e ir al estado 61
+    EQUALOP         desplazar e ir al estado 62
+    PLUSOP          desplazar e ir al estado 63
+    MINUSOP         desplazar e ir al estado 64
+    MULOP           desplazar e ir al estado 65
+    DIVOP           desplazar e ir al estado 66
+
+
+Estado 73
+
+   12 asig: ID ASSIGNOP expression •
+   14 asig_for: ID ASSIGNOP expression •
+   32 expression: expression • PLUSOP expression
+   33           | expression • MINUSOP expression
+   34           | expression • MULOP expression
+   35           | expression • DIVOP expression
+   36           | expression • NOTEQUALOP expression
+   37           | expression • LESSEROP expression
+   38           | expression • LESSEREQUALOP expression
+   39           | expression • GREATEROP expression
+   40           | expression • GREATEREQUALOP expression
+   41           | expression • EQUALOP expression
+
+    NOTEQUALOP      desplazar e ir al estado 57
+    LESSEROP        desplazar e ir al estado 58
+    LESSEREQUALOP   desplazar e ir al estado 59
+    GREATEROP       desplazar e ir al estado 60
+    GREATEREQUALOP  desplazar e ir al estado 61
+    EQUALOP         desplazar e ir al estado 62
+    PLUSOP          desplazar e ir al estado 63
+    MINUSOP         desplazar e ir al estado 64
+    MULOP           desplazar e ir al estado 65
+    DIVOP           desplazar e ir al estado 66
+
+    COMMA      reduce usando la regla 12 (asig)
+    COMMA      [reduce usando la regla 14 (asig_for)]
+    SEMICOLON  reduce usando la regla 12 (asig)
+    SEMICOLON  [reduce usando la regla 14 (asig_for)]
+    $default   reduce usando la regla 12 (asig)
+
+
+Estado 74
+
+   11 asig: ID •
+   12     | ID • ASSIGNOP expression
+
+    ASSIGNOP  desplazar e ir al estado 96
+
+    $default  reduce usando la regla 11 (asig)
+
+
+Estado 75
+
+   10 identifier_list: identifier_list COMMA asig •
+
+    $default  reduce usando la regla 10 (identifier_list)
+
+
+Estado 76
+
+   19 statement: IF LPAREN expression RPAREN • statement ELSE statement
+   20          | IF LPAREN expression RPAREN • statement
+
+    LLLAVE  desplazar e ir al estado 15
+    IF      desplazar e ir al estado 17
+    WHILE   desplazar e ir al estado 18
+    PRINT   desplazar e ir al estado 19
+    READ    desplazar e ir al estado 20
+    DO      desplazar e ir al estado 21
+    FOR     desplazar e ir al estado 22
+    ID      desplazar e ir al estado 23
+
+    statement  ir al estado 97
+
+
+Estado 77
+
+   21 statement: WHILE LPAREN expression RPAREN • statement
+
+    LLLAVE  desplazar e ir al estado 15
+    IF      desplazar e ir al estado 17
+    WHILE   desplazar e ir al estado 18
+    PRINT   desplazar e ir al estado 19
+    READ    desplazar e ir al estado 20
+    DO      desplazar e ir al estado 21
+    FOR     desplazar e ir al estado 22
+    ID      desplazar e ir al estado 23
+
+    statement  ir al estado 98
+
+
+Estado 78
+
+   32 expression: expression • PLUSOP expression
+   33           | expression • MINUSOP expression
+   34           | expression • MULOP expression
+   35           | expression • DIVOP expression
+   36           | expression • NOTEQUALOP expression
+   37           | expression • LESSEROP expression
+   38           | expression • LESSEREQUALOP expression
+   39           | expression • GREATEROP expression
+   40           | expression • GREATEREQUALOP expression
+   41           | expression • EQUALOP expression
+   45           | LPAREN $@5 expression • RPAREN
+
+    RPAREN          desplazar e ir al estado 99
+    NOTEQUALOP      desplazar e ir al estado 57
+    LESSEROP        desplazar e ir al estado 58
+    LESSEREQUALOP   desplazar e ir al estado 59
+    GREATEROP       desplazar e ir al estado 60
+    GREATEREQUALOP  desplazar e ir al estado 61
+    EQUALOP         desplazar e ir al estado 62
+    PLUSOP          desplazar e ir al estado 63
+    MINUSOP         desplazar e ir al estado 64
+    MULOP           desplazar e ir al estado 65
+    DIVOP           desplazar e ir al estado 66
+
+
+Estado 79
+
+   32 expression: expression • PLUSOP expression
+   33           | expression • MINUSOP expression
+   34           | expression • MULOP expression
+   35           | expression • DIVOP expression
+   36           | expression • NOTEQUALOP expression
+   37           | expression • LESSEROP expression
+   38           | expression • LESSEREQUALOP expression
+   39           | expression • GREATEROP expression
+   40           | expression • GREATEREQUALOP expression
+   41           | expression • EQUALOP expression
+   43           | MINUSOP $@4 expression •
+
+    $default  reduce usando la regla 43 (expression)
+
+
+Estado 80
+
+   27 print_list: print_list COMMA print_item •
+
+    $default  reduce usando la regla 27 (print_list)
+
+
+Estado 81
+
+   32 expression: expression • PLUSOP expression
+   33           | expression • MINUSOP expression
+   34           | expression • MULOP expression
+   35           | expression • DIVOP expression
+   36           | expression • NOTEQUALOP expression
+   36           | expression NOTEQUALOP expression •
+   37           | expression • LESSEROP expression
+   38           | expression • LESSEREQUALOP expression
+   39           | expression • GREATEROP expression
+   40           | expression • GREATEREQUALOP expression
+   41           | expression • EQUALOP expression
+
+    PLUSOP   desplazar e ir al estado 63
+    MINUSOP  desplazar e ir al estado 64
+    MULOP    desplazar e ir al estado 65
+    DIVOP    desplazar e ir al estado 66
+
+    $default  reduce usando la regla 36 (expression)
+
+
+Estado 82
+
+   32 expression: expression • PLUSOP expression
+   33           | expression • MINUSOP expression
+   34           | expression • MULOP expression
+   35           | expression • DIVOP expression
+   36           | expression • NOTEQUALOP expression
+   37           | expression • LESSEROP expression
+   37           | expression LESSEROP expression •
+   38           | expression • LESSEREQUALOP expression
+   39           | expression • GREATEROP expression
+   40           | expression • GREATEREQUALOP expression
+   41           | expression • EQUALOP expression
+
+    PLUSOP   desplazar e ir al estado 63
+    MINUSOP  desplazar e ir al estado 64
+    MULOP    desplazar e ir al estado 65
+    DIVOP    desplazar e ir al estado 66
+
+    $default  reduce usando la regla 37 (expression)
+
+
+Estado 83
+
+   32 expression: expression • PLUSOP expression
+   33           | expression • MINUSOP expression
+   34           | expression • MULOP expression
+   35           | expression • DIVOP expression
+   36           | expression • NOTEQUALOP expression
+   37           | expression • LESSEROP expression
+   38           | expression • LESSEREQUALOP expression
+   38           | expression LESSEREQUALOP expression •
+   39           | expression • GREATEROP expression
+   40           | expression • GREATEREQUALOP expression
+   41           | expression • EQUALOP expression
+
+    PLUSOP   desplazar e ir al estado 63
+    MINUSOP  desplazar e ir al estado 64
+    MULOP    desplazar e ir al estado 65
+    DIVOP    desplazar e ir al estado 66
+
+    $default  reduce usando la regla 38 (expression)
+
+
+Estado 84
+
+   32 expression: expression • PLUSOP expression
+   33           | expression • MINUSOP expression
+   34           | expression • MULOP expression
+   35           | expression • DIVOP expression
+   36           | expression • NOTEQUALOP expression
+   37           | expression • LESSEROP expression
+   38           | expression • LESSEREQUALOP expression
+   39           | expression • GREATEROP expression
+   39           | expression GREATEROP expression •
+   40           | expression • GREATEREQUALOP expression
+   41           | expression • EQUALOP expression
+
+    PLUSOP   desplazar e ir al estado 63
+    MINUSOP  desplazar e ir al estado 64
+    MULOP    desplazar e ir al estado 65
+    DIVOP    desplazar e ir al estado 66
+
+    $default  reduce usando la regla 39 (expression)
+
+
+Estado 85
+
+   32 expression: expression • PLUSOP expression
+   33           | expression • MINUSOP expression
+   34           | expression • MULOP expression
+   35           | expression • DIVOP expression
+   36           | expression • NOTEQUALOP expression
+   37           | expression • LESSEROP expression
+   38           | expression • LESSEREQUALOP expression
+   39           | expression • GREATEROP expression
+   40           | expression • GREATEREQUALOP expression
+   40           | expression GREATEREQUALOP expression •
+   41           | expression • EQUALOP expression
+
+    PLUSOP   desplazar e ir al estado 63
+    MINUSOP  desplazar e ir al estado 64
+    MULOP    desplazar e ir al estado 65
+    DIVOP    desplazar e ir al estado 66
+
+    $default  reduce usando la regla 40 (expression)
+
+
+Estado 86
+
+   32 expression: expression • PLUSOP expression
+   33           | expression • MINUSOP expression
+   34           | expression • MULOP expression
+   35           | expression • DIVOP expression
+   36           | expression • NOTEQUALOP expression
+   37           | expression • LESSEROP expression
+   38           | expression • LESSEREQUALOP expression
+   39           | expression • GREATEROP expression
+   40           | expression • GREATEREQUALOP expression
+   41           | expression • EQUALOP expression
+   41           | expression EQUALOP expression •
+
+    PLUSOP   desplazar e ir al estado 63
+    MINUSOP  desplazar e ir al estado 64
+    MULOP    desplazar e ir al estado 65
+    DIVOP    desplazar e ir al estado 66
+
+    $default  reduce usando la regla 41 (expression)
+
+
+Estado 87
+
+   32 expression: expression • PLUSOP expression
+   32           | expression PLUSOP expression •
+   33           | expression • MINUSOP expression
+   34           | expression • MULOP expression
+   35           | expression • DIVOP expression
+   36           | expression • NOTEQUALOP expression
+   37           | expression • LESSEROP expression
+   38           | expression • LESSEREQUALOP expression
+   39           | expression • GREATEROP expression
+   40           | expression • GREATEREQUALOP expression
+   41           | expression • EQUALOP expression
+
+    MULOP  desplazar e ir al estado 65
+    DIVOP  desplazar e ir al estado 66
+
+    $default  reduce usando la regla 32 (expression)
+
+
+Estado 88
+
+   32 expression: expression • PLUSOP expression
+   33           | expression • MINUSOP expression
+   33           | expression MINUSOP expression •
+   34           | expression • MULOP expression
+   35           | expression • DIVOP expression
+   36           | expression • NOTEQUALOP expression
+   37           | expression • LESSEROP expression
+   38           | expression • LESSEREQUALOP expression
+   39           | expression • GREATEROP expression
+   40           | expression • GREATEREQUALOP expression
+   41           | expression • EQUALOP expression
+
+    MULOP  desplazar e ir al estado 65
+    DIVOP  desplazar e ir al estado 66
+
+    $default  reduce usando la regla 33 (expression)
+
+
+Estado 89
+
+   32 expression: expression • PLUSOP expression
+   33           | expression • MINUSOP expression
+   34           | expression • MULOP expression
+   34           | expression MULOP expression •
+   35           | expression • DIVOP expression
+   36           | expression • NOTEQUALOP expression
+   37           | expression • LESSEROP expression
+   38           | expression • LESSEREQUALOP expression
+   39           | expression • GREATEROP expression
+   40           | expression • GREATEREQUALOP expression
+   41           | expression • EQUALOP expression
+
+    $default  reduce usando la regla 34 (expression)
+
+
+Estado 90
+
+   32 expression: expression • PLUSOP expression
+   33           | expression • MINUSOP expression
+   34           | expression • MULOP expression
+   35           | expression • DIVOP expression
+   35           | expression DIVOP expression •
+   36           | expression • NOTEQUALOP expression
+   37           | expression • LESSEROP expression
+   38           | expression • LESSEREQUALOP expression
+   39           | expression • GREATEROP expression
+   40           | expression • GREATEREQUALOP expression
+   41           | expression • EQUALOP expression
+
+    $default  reduce usando la regla 35 (expression)
+
+
+Estado 91
+
+   31 read_list: read_list COMMA ID •
+
+    $default  reduce usando la regla 31 (read_list)
+
+
+Estado 92
+
+   22 statement: DO statement WHILE LPAREN • expression RPAREN SEMICOLON
+
+    LPAREN   desplazar e ir al estado 33
+    ID       desplazar e ir al estado 34
+    NUM      desplazar e ir al estado 36
+    MINUSOP  desplazar e ir al estado 37
+
+    expression  ir al estado 100
+
+
+Estado 93
+
+   14 asig_for: ID ASSIGNOP • expression
+
+    LPAREN   desplazar e ir al estado 33
+    ID       desplazar e ir al estado 34
+    NUM      desplazar e ir al estado 36
+    MINUSOP  desplazar e ir al estado 37
+
+    expression  ir al estado 101
+
+
+Estado 94
+
+   23 statement: FOR LPAREN asig_for SEMICOLON • expression RPAREN statement
+
+    LPAREN   desplazar e ir al estado 33
+    ID       desplazar e ir al estado 34
+    NUM      desplazar e ir al estado 36
+    MINUSOP  desplazar e ir al estado 37
+
+    expression  ir al estado 102
+
+
+Estado 95
+
+   17 statement: ID ASSIGNOP expression SEMICOLON •
+
+    $default  reduce usando la regla 17 (statement)
+
+
+Estado 96
+
+   12 asig: ID ASSIGNOP • expression
+
+    LPAREN   desplazar e ir al estado 33
+    ID       desplazar e ir al estado 34
+    NUM      desplazar e ir al estado 36
+    MINUSOP  desplazar e ir al estado 37
+
+    expression  ir al estado 103
+
+
+Estado 97
+
+   19 statement: IF LPAREN expression RPAREN statement • ELSE statement
+   20          | IF LPAREN expression RPAREN statement •
+
+    ELSE  desplazar e ir al estado 104
+
+    ELSE      [reduce usando la regla 20 (statement)]
+    $default  reduce usando la regla 20 (statement)
+
+
+Estado 98
+
+   21 statement: WHILE LPAREN expression RPAREN statement •
+
+    $default  reduce usando la regla 21 (statement)
+
+
+Estado 99
+
+   45 expression: LPAREN $@5 expression RPAREN •
+
+    $default  reduce usando la regla 45 (expression)
+
+
+Estado 100
+
+   22 statement: DO statement WHILE LPAREN expression • RPAREN SEMICOLON
+   32 expression: expression • PLUSOP expression
+   33           | expression • MINUSOP expression
+   34           | expression • MULOP expression
+   35           | expression • DIVOP expression
+   36           | expression • NOTEQUALOP expression
+   37           | expression • LESSEROP expression
+   38           | expression • LESSEREQUALOP expression
+   39           | expression • GREATEROP expression
+   40           | expression • GREATEREQUALOP expression
+   41           | expression • EQUALOP expression
+
+    RPAREN          desplazar e ir al estado 105
+    NOTEQUALOP      desplazar e ir al estado 57
+    LESSEROP        desplazar e ir al estado 58
+    LESSEREQUALOP   desplazar e ir al estado 59
+    GREATEROP       desplazar e ir al estado 60
+    GREATEREQUALOP  desplazar e ir al estado 61
+    EQUALOP         desplazar e ir al estado 62
+    PLUSOP          desplazar e ir al estado 63
+    MINUSOP         desplazar e ir al estado 64
+    MULOP           desplazar e ir al estado 65
+    DIVOP           desplazar e ir al estado 66
+
+
+Estado 101
+
+   14 asig_for: ID ASSIGNOP expression •
+   32 expression: expression • PLUSOP expression
+   33           | expression • MINUSOP expression
+   34           | expression • MULOP expression
+   35           | expression • DIVOP expression
+   36           | expression • NOTEQUALOP expression
+   37           | expression • LESSEROP expression
+   38           | expression • LESSEREQUALOP expression
+   39           | expression • GREATEROP expression
+   40           | expression • GREATEREQUALOP expression
+   41           | expression • EQUALOP expression
+
+    NOTEQUALOP      desplazar e ir al estado 57
+    LESSEROP        desplazar e ir al estado 58
+    LESSEREQUALOP   desplazar e ir al estado 59
+    GREATEROP       desplazar e ir al estado 60
+    GREATEREQUALOP  desplazar e ir al estado 61
+    EQUALOP         desplazar e ir al estado 62
+    PLUSOP          desplazar e ir al estado 63
+    MINUSOP         desplazar e ir al estado 64
+    MULOP           desplazar e ir al estado 65
+    DIVOP           desplazar e ir al estado 66
+
+    $default  reduce usando la regla 14 (asig_for)
+
+
+Estado 102
+
+   23 statement: FOR LPAREN asig_for SEMICOLON expression • RPAREN statement
+   32 expression: expression • PLUSOP expression
+   33           | expression • MINUSOP expression
+   34           | expression • MULOP expression
+   35           | expression • DIVOP expression
+   36           | expression • NOTEQUALOP expression
+   37           | expression • LESSEROP expression
+   38           | expression • LESSEREQUALOP expression
+   39           | expression • GREATEROP expression
+   40           | expression • GREATEREQUALOP expression
+   41           | expression • EQUALOP expression
+
+    RPAREN          desplazar e ir al estado 106
+    NOTEQUALOP      desplazar e ir al estado 57
+    LESSEROP        desplazar e ir al estado 58
+    LESSEREQUALOP   desplazar e ir al estado 59
+    GREATEROP       desplazar e ir al estado 60
+    GREATEREQUALOP  desplazar e ir al estado 61
+    EQUALOP         desplazar e ir al estado 62
+    PLUSOP          desplazar e ir al estado 63
+    MINUSOP         desplazar e ir al estado 64
+    MULOP           desplazar e ir al estado 65
+    DIVOP           desplazar e ir al estado 66
+
+
+Estado 103
+
+   12 asig: ID ASSIGNOP expression •
+   32 expression: expression • PLUSOP expression
+   33           | expression • MINUSOP expression
+   34           | expression • MULOP expression
+   35           | expression • DIVOP expression
+   36           | expression • NOTEQUALOP expression
+   37           | expression • LESSEROP expression
+   38           | expression • LESSEREQUALOP expression
+   39           | expression • GREATEROP expression
+   40           | expression • GREATEREQUALOP expression
+   41           | expression • EQUALOP expression
+
+    NOTEQUALOP      desplazar e ir al estado 57
+    LESSEROP        desplazar e ir al estado 58
+    LESSEREQUALOP   desplazar e ir al estado 59
+    GREATEROP       desplazar e ir al estado 60
+    GREATEREQUALOP  desplazar e ir al estado 61
+    EQUALOP         desplazar e ir al estado 62
+    PLUSOP          desplazar e ir al estado 63
+    MINUSOP         desplazar e ir al estado 64
+    MULOP           desplazar e ir al estado 65
+    DIVOP           desplazar e ir al estado 66
+
+    $default  reduce usando la regla 12 (asig)
+
+
+Estado 104
+
+   19 statement: IF LPAREN expression RPAREN statement ELSE • statement
+
+    LLLAVE  desplazar e ir al estado 15
+    IF      desplazar e ir al estado 17
+    WHILE   desplazar e ir al estado 18
+    PRINT   desplazar e ir al estado 19
+    READ    desplazar e ir al estado 20
+    DO      desplazar e ir al estado 21
+    FOR     desplazar e ir al estado 22
+    ID      desplazar e ir al estado 23
+
+    statement  ir al estado 107
+
+
+Estado 105
+
+   22 statement: DO statement WHILE LPAREN expression RPAREN • SEMICOLON
+
+    SEMICOLON  desplazar e ir al estado 108
+
+
+Estado 106
+
+   23 statement: FOR LPAREN asig_for SEMICOLON expression RPAREN • statement
+
+    LLLAVE  desplazar e ir al estado 15
+    IF      desplazar e ir al estado 17
+    WHILE   desplazar e ir al estado 18
+    PRINT   desplazar e ir al estado 19
+    READ    desplazar e ir al estado 20
+    DO      desplazar e ir al estado 21
+    FOR     desplazar e ir al estado 22
+    ID      desplazar e ir al estado 23
+
+    statement  ir al estado 109
+
+
+Estado 107
+
+   19 statement: IF LPAREN expression RPAREN statement ELSE statement •
+
+    $default  reduce usando la regla 19 (statement)
+
+
+Estado 108
+
+   22 statement: DO statement WHILE LPAREN expression RPAREN SEMICOLON •
+
+    $default  reduce usando la regla 22 (statement)
+
+
+Estado 109
+
+   23 statement: FOR LPAREN asig_for SEMICOLON expression RPAREN statement •
+
+    $default  reduce usando la regla 23 (statement)

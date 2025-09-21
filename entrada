@@ -1,0 +1,36 @@
+void main(){
+	/*var a=10, b=3, c=0;
+	const d = 4;
+	if( a>b)
+		print "a: ",a, "\n";
+		
+	if(b>c)
+		print "b: ", b, "\n";
+	else
+		print "c: ", c, "\n";
+	
+	while(a){
+		print "a: ", a, "\n";
+		a = a - 1;
+	}*/
+	
+	var a = 0;
+	
+	for(a; a < 11)
+		print "i: ", a,"\n";
+	
+	/*for(j=0+2; j < 11){
+		if(j + b < a)
+			print "j: ", j, "\n";
+	}
+	
+	for(k=0; k < 11){
+		if(k+a < c+d)
+			print "k: ", k,"\n";
+		else
+			print "k+a: ", k+a, "\n";
+	}*/
+	
+	
+	
+}
